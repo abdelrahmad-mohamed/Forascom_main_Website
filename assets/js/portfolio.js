@@ -100,8 +100,14 @@ function renderPortfolioGrid(filter = "all") {
     ? projectsData 
     : projectsData.filter(p => p.category === filter);
 
-  container.innerHTML = filteredProjects.map(project => `
-    <div class="project-card reveal-on-scroll bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between" data-category="${project.category}">
+  const isFirstRender = !container.dataset.rendered;
+
+  container.innerHTML = filteredProjects.map((project, idx) => {
+    const animClass = isFirstRender ? "reveal-on-scroll" : "card-enter";
+    const animAttr = isFirstRender ? "" : ` style="animation-delay:${idx * 90}ms;"`;
+
+    return `
+    <div class="project-card ${animClass} bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between" data-category="${project.category}"${animAttr}>
       <div>
         <div class="h-48 bg-gradient-to-r ${project.accentBg} p-6 flex flex-col justify-between relative overflow-hidden">
           <div class="absolute -left-10 -bottom-10 w-36 h-36 bg-white/10 rounded-full blur-2xl"></div>
@@ -111,6 +117,9 @@ function renderPortfolioGrid(filter = "all") {
           <div class="text-white text-xs flex items-center gap-1 font-medium">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             ${project.location}
+          </div>
+          <div class="project-overlay">
+            <span class="bg-white text-navy text-sm font-black px-5 py-2.5 rounded-full shadow-xl">عرض دراسة الحالة ←</span>
           </div>
         </div>
         
@@ -136,7 +145,13 @@ function renderPortfolioGrid(filter = "all") {
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
+
+  container.dataset.rendered = "1";
+
+  // Observe any freshly injected reveal elements (initial render).
+  if (window.forascomRevealScan) window.forascomRevealScan();
 }
 
 function initPortfolioTabs() {
@@ -229,6 +244,16 @@ function openProjectModal(projectId, updateHash = true) {
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
+  modal.classList.remove("modal-open");
+  void modal.offsetWidth; // restart entrance animation
+  modal.classList.add("modal-open");
+
+  const contentBox = document.getElementById("modal-content-container");
+  if (contentBox) {
+    contentBox.classList.remove("modal-panel");
+    void contentBox.offsetWidth;
+    contentBox.classList.add("modal-panel");
+  }
 }
 
 function closeProjectModal() {

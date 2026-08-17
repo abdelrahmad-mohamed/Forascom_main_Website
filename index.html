@@ -64,37 +64,39 @@
 
 <body class="bg-surface text-slate-900 font-arabic antialiased selection:bg-cyan selection:text-white">
 
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <!-- ==========================================================================
-       HEADER & NAVIGATION BAR
+       HEADER & NAVIGATION BAR (MULTI-PAGE NAVIGATION)
        ========================================================================== -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       
       <!-- Official Brand Logo -->
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="index.html" class="flex items-center gap-3 group">
         <img src="assets/images/Logo.png" alt="Forascom — فرصكم" class="h-12 w-auto object-contain hover:scale-105 transition-transform" />
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-700">
-        <a href="#about" class="hover:text-cyan transition-colors">عن فرصكم</a>
-        <a href="#services" class="hover:text-cyan transition-colors">خدماتنا</a>
-        <a href="#orbit-tech" class="hover:text-cyan transition-colors">تقنياتنا</a>
-        <a href="#philosophy" class="hover:text-cyan transition-colors">أسلوب عملنا</a>
-        <a href="#portfolio" class="hover:text-cyan transition-colors">معرض الأعمال</a>
-        <a href="#estimator" class="hover:text-cyan transition-colors">مستشار الحلول</a>
+      <!-- Desktop Nav Links (multi-page) -->
+      <nav class="hidden md:flex items-center gap-7 font-semibold text-sm text-slate-700">
+        <a href="index.html" aria-current="page" class="nav-link nav-active hover:text-cyan transition-colors">الرئيسية</a>
+        <a href="about.html" class="nav-link hover:text-cyan transition-colors">عن فرصكم</a>
+        <a href="services.html" class="nav-link hover:text-cyan transition-colors">خدماتنا</a>
+        <a href="portfolio.html" class="nav-link hover:text-cyan transition-colors">معرض الأعمال</a>
+        <a href="contact.html" class="nav-link hover:text-cyan transition-colors">تواصل معنا</a>
       </nav>
 
       <!-- Header Actions -->
       <div class="hidden sm:flex items-center gap-4">
-        <a href="#contact" class="btn-cyan font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+        <a href="contact.html" class="btn-cyan font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
           <span>ابدأ مشروعك</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         </a>
       </div>
 
       <!-- Mobile Menu Toggle Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-navy p-2 rounded-lg hover:bg-slate-100">
+      <button id="mobile-menu-btn" class="md:hidden text-navy p-2 rounded-lg hover:bg-slate-100" aria-label="القائمة">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
 
@@ -102,13 +104,12 @@
 
     <!-- Mobile Drawer Menu -->
     <div id="mobile-menu-container" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 font-semibold text-slate-700">
-      <a href="#about" class="block py-2 border-b border-slate-100 hover:text-cyan">عن فرصكم</a>
-      <a href="#services" class="block py-2 border-b border-slate-100 hover:text-cyan">خدماتنا</a>
-      <a href="#orbit-tech" class="block py-2 border-b border-slate-100 hover:text-cyan">تقنياتنا</a>
-      <a href="#philosophy" class="block py-2 border-b border-slate-100 hover:text-cyan">أسلوب عملنا</a>
-      <a href="#portfolio" class="block py-2 border-b border-slate-100 hover:text-cyan">معرض الأعمال</a>
-      <a href="#estimator" class="block py-2 hover:text-cyan">مستشار الحلول</a>
-      <a href="#contact" class="btn-cyan w-full text-center block py-3 rounded-xl font-bold mt-2">ابدأ مشروعك الآن</a>
+      <a href="index.html" aria-current="page" class="block py-2 border-b border-slate-100 text-cyan font-bold">الرئيسية</a>
+      <a href="about.html" class="block py-2 border-b border-slate-100 hover:text-cyan">عن فرصكم</a>
+      <a href="services.html" class="block py-2 border-b border-slate-100 hover:text-cyan">خدماتنا</a>
+      <a href="portfolio.html" class="block py-2 border-b border-slate-100 hover:text-cyan">معرض الأعمال</a>
+      <a href="contact.html" class="block py-2 hover:text-cyan">تواصل معنا</a>
+      <a href="contact.html" class="btn-cyan w-full text-center block py-3 rounded-xl font-bold mt-2">ابدأ مشروعك الآن</a>
     </div>
   </header>
 
@@ -119,6 +120,20 @@
     <!-- Glow Background Accents -->
     <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-cyan/20 to-blue/15 rounded-full blur-3xl pointer-events-none"></div>
 
+    <!-- Subtle Tech Grid Overlay -->
+    <div class="absolute inset-0 tech-grid pointer-events-none"></div>
+
+    <!-- Ambient Floating Particles (CSS-only) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <span class="hero-particle" style="left:10%; --dur:11s;  --d:0s;"></span>
+      <span class="hero-particle" style="left:24%; --dur:14s;  --d:1.6s; width:8px; height:8px;"></span>
+      <span class="hero-particle" style="left:41%; --dur:12s;  --d:3.2s;"></span>
+      <span class="hero-particle" style="left:58%; --dur:16s;  --d:2s; width:5px; height:5px;"></span>
+      <span class="hero-particle" style="left:71%; --dur:13s;  --d:4.4s;"></span>
+      <span class="hero-particle" style="left:84%; --dur:15s;  --d:0.9s; width:7px; height:7px;"></span>
+      <span class="hero-particle" style="left:93%; --dur:12.5s;--d:2.8s;"></span>
+    </div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
@@ -126,7 +141,7 @@
         <div class="lg:col-span-7 space-y-6 text-right">
           
           <!-- Badge -->
-          <div class="inline-flex items-center gap-2 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full border border-slate-800 shadow-md">
+          <div class="hero-enter inline-flex items-center gap-2 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full border border-slate-800 shadow-md" style="--d:.05s">
             <span class="w-2 h-2 rounded-full bg-cyan pulse-glow-dot"></span>
             <span>Technology That Creates Opportunities</span>
             <span class="text-slate-400">|</span>
@@ -134,17 +149,17 @@
           </div>
 
           <!-- Headline -->
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-navy leading-[1.15] tracking-tight">
-            نحول الأفكار إلى <span class="gradient-text">برمجيات، أنظمة ذكية</span> ومنتجات رقمية عالية الجودة.
+          <h1 class="hero-enter text-3xl sm:text-5xl lg:text-6xl font-black text-navy leading-[1.15] tracking-tight" style="--d:.15s">
+            نحول الأفكار إلى <span class="gradient-text animate-gradient-text">برمجيات، أنظمة ذكية</span> ومنتجات رقمية عالية الجودة.
           </h1>
 
           <!-- Subtitle -->
-          <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl">
+          <p class="hero-enter text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl" style="--d:.25s">
             نحن لسنا مجرد شركة تنفذ المشاريع مقابل المال. نحن <strong class="text-navy">فريق تطوير تقني عربي واعد</strong> يعتمد على معايير هندسية عالمية لبناء حلول حقيقية قابلة للتوسع والنمو المستقبلي.
           </p>
 
           <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
+          <div class="hero-enter flex flex-wrap items-center gap-4 pt-2" style="--d:.35s">
             <a href="#contact" class="btn-cyan font-bold text-base px-8 py-4 rounded-xl shadow-xl flex items-center gap-3">
               <span>ابدأ استشارتك التقنية</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -155,7 +170,7 @@
           </div>
 
           <!-- Trust Highlights -->
-          <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-6 text-xs font-bold text-slate-500">
+          <div class="hero-enter pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-6 text-xs font-bold text-slate-500" style="--d:.45s">
             <div class="flex items-center gap-2">
               <svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
               <span>Arabic at the Core</span>
@@ -173,7 +188,7 @@
         </div>
 
         <!-- Hero Visual Showcase -->
-        <div class="lg:col-span-5">
+        <div class="hero-enter lg:col-span-5" style="--d:.3s">
           <div class="relative rounded-3xl p-1 bg-gradient-to-b from-cyan via-blue to-navy shadow-2xl glow-cyan overflow-hidden group">
             
             <!-- Video Container -->
@@ -232,23 +247,55 @@
   </section>
 
   <!-- ==========================================================================
+       TECH TICKER MARQUEE (IDENTITY STRIP)
+       ========================================================================== -->
+  <div class="tech-ticker py-4 select-none" aria-hidden="true">
+    <div class="tech-ticker-track">
+      <div class="flex items-center gap-10 px-6">
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">React.js <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">Node.js <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">Python <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">LLMs & AI Agents <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">RAG Pipelines <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">WordPress <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">n8n <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">Power Platform <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">PostgreSQL <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">Docker <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+      </div>
+      <div class="flex items-center gap-10 px-6">
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">React.js <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">Node.js <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">Python <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">LLMs & AI Agents <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">RAG Pipelines <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">WordPress <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">n8n <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">Power Platform <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-cyan-300 font-bold text-sm tracking-wide whitespace-nowrap">PostgreSQL <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+        <span class="flex items-center gap-3 text-slate-300 font-bold text-sm tracking-wide whitespace-nowrap">Docker <span class="w-1.5 h-1.5 rounded-full bg-cyan/70"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        ABOUT FORASCOM SECTION
        ========================================================================== -->
   <section id="about" class="py-20 bg-white border-y border-slate-200/60 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        <div class="lg:col-span-5 space-y-4">
+        <div class="lg:col-span-5 space-y-4 reveal-on-scroll reveal-right">
           <div class="text-cyan font-bold text-xs tracking-widest uppercase">من نحن؟ | Who We Are</div>
           <h2 class="text-3xl sm:text-4xl font-black text-navy leading-tight">
-            نحن نخلق الفرص <br/><span class="gradient-text">من خلال التكنولوجيا</span>
+            نحن نخلق الفرص <br/><span class="gradient-text animate-gradient-text">من خلال التكنولوجيا</span>
           </h2>
           <p class="text-slate-600 leading-relaxed text-base">
             اسم <strong>Forascom / فرصكم</strong> يعبر عن فلسفتنا الجوهرية. نحن فريق تطوير وتقنية عربي مدرك لأهمية تقديم حلول عملية تحل المشكلات الواقعية وتفتح أفاقاً جديدة للأعمال والشركات والأفراد.
           </p>
         </div>
 
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-on-scroll reveal-group">
           
           <div class="p-6 rounded-2xl bg-surface border border-slate-200 shadow-sm hover:border-cyan transition-all">
             <div class="w-12 h-12 rounded-xl bg-blue/10 text-blue flex items-center justify-center mb-4">
@@ -357,27 +404,24 @@
     </div>
   </section>
 
-    </div>
-  </section>
-
   <!-- ==========================================================================
        OUR 3 SERVICE PILLARS
        ========================================================================== -->
   <section id="services" class="py-24 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal-on-scroll">
         <div class="text-cyan font-bold text-xs tracking-widest uppercase">ماذا نقدم؟ | Our Services</div>
         <h2 class="text-3xl sm:text-5xl font-black text-navy">3 مجالات رئيسية نتميز بها</h2>
         <p class="text-slate-600 text-base">نغطي كافة المراحل التقنية بداية من البرمجة المتكاملة وحتى الذكاء الاصطناعي والحلول السريعة.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-on-scroll reveal-group">
         
         <!-- Pillar 1 -->
-        <div class="bg-surface rounded-2xl p-8 border border-slate-200 hover:border-cyan hover:shadow-xl transition-all flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-navy text-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <div class="bg-surface rounded-2xl p-8 border border-slate-200 hover:border-cyan hover:shadow-xl transition-all flex flex-col justify-between group shine-sweep">
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-navy text-cyan flex items-center justify-center mb-6 group-hover:scale-110 transition-transform icon-pulse">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
             </div>
             <h3 class="font-black text-xl text-navy mb-3">1. Web Development</h3>
@@ -395,9 +439,9 @@
         </div>
 
         <!-- Pillar 2 -->
-        <div class="bg-surface rounded-2xl p-8 border border-slate-200 hover:border-cyan hover:shadow-xl transition-all flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-cyan text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+        <div class="bg-surface rounded-2xl p-8 border border-slate-200 hover:border-cyan hover:shadow-xl transition-all flex flex-col justify-between group shine-sweep">
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-cyan text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md icon-pulse">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
             </div>
             <h3 class="font-black text-xl text-navy mb-3">2. AI & Intelligent Automation</h3>
@@ -415,9 +459,9 @@
         </div>
 
         <!-- Pillar 3 -->
-        <div class="bg-surface rounded-2xl p-8 border border-slate-200 hover:border-cyan hover:shadow-xl transition-all flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+        <div class="bg-surface rounded-2xl p-8 border border-slate-200 hover:border-cyan hover:shadow-xl transition-all flex flex-col justify-between group shine-sweep">
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md icon-pulse">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <h3 class="font-black text-xl text-navy mb-3">3. Power Platform</h3>
@@ -451,7 +495,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-20 space-y-5">
+      <div class="text-center max-w-3xl mx-auto mb-20 space-y-5 reveal-on-scroll reveal-blur">
         <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase bg-cyan-950/60 text-cyan-400 px-4 py-1.5 rounded-full border border-cyan-800/40">
           <span class="w-2 h-2 rounded-full bg-cyan animate-pulse"></span>
           <span>OUR APPROACH</span>
@@ -468,9 +512,9 @@
       <div class="relative">
         
         <!-- Horizontal connecting line (desktop only) -->
-        <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent"></div>
+        <div class="philosophy-line hidden md:block absolute top-12 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-5 reveal-on-scroll reveal-group">
           
           <!-- Step 01 -->
           <div class="relative group">
@@ -544,7 +588,7 @@
   <section id="portfolio" class="py-24 bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
         <div>
           <div class="text-cyan font-bold text-xs tracking-widest uppercase mb-2">معرض الأعمال | PORTFOLIO CASE STUDIES</div>
           <h2 class="text-navy font-black text-3xl sm:text-5xl leading-tight">مشاريع تم تنفيذها بحرفية</h2>
@@ -552,7 +596,7 @@
       </div>
 
       <!-- Filter Tabs -->
-      <div class="flex flex-wrap gap-3 mb-10">
+      <div class="flex flex-wrap gap-3 mb-10 reveal-on-scroll">
         <button data-filter="all" class="filter-tab filter-active bg-navy text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-md transition-all">جميع المشاريع</button>
         <button data-filter="webdev" class="filter-tab bg-white text-slate-600 border border-slate-200 hover:border-cyan text-sm font-bold px-6 py-2.5 rounded-full transition-all">Web Development</button>
         <button data-filter="ai" class="filter-tab bg-white text-slate-600 border border-slate-200 hover:border-cyan text-sm font-bold px-6 py-2.5 rounded-full transition-all">AI & Automation</button>
@@ -580,7 +624,7 @@
   <section id="estimator" class="py-24 bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="bg-gradient-to-br from-surface to-slate-100 rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl">
+      <div class="bg-gradient-to-br from-surface to-slate-100 rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl reveal-on-scroll reveal-scale">
         <div class="text-center mb-8 space-y-2">
           <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-3 py-1 rounded-full">مستشار الحلول التفاعلي</span>
           <h2 class="text-2xl sm:text-4xl font-black text-navy">احصل على توصية تقنية لمشروعك خلال دقيقة</h2>
@@ -676,7 +720,7 @@
         </div>
 
         <div class="lg:col-span-7">
-          <form id="lead-contact-form" class="bg-navy/90 p-8 rounded-3xl border border-slate-800 shadow-2xl space-y-5">
+          <form id="lead-contact-form" class="field-glow bg-navy/90 p-8 rounded-3xl border border-slate-800 shadow-2xl space-y-5 reveal-on-scroll reveal-right">
             <h3 class="font-black text-2xl text-white mb-2">أرسل تفاصيل مشروعك</h3>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -719,26 +763,49 @@
   <!-- ==========================================================================
        FOOTER
        ========================================================================== -->
-  <footer class="bg-slate-950 text-slate-400 text-xs py-12 border-t border-slate-900">
+  <footer class="bg-slate-950 text-slate-400 text-xs py-14 border-t border-slate-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-        
-        <div class="flex items-center gap-3">
-          <img src="assets/images/Logo.png" alt="Forascom — فرصكم" class="h-10 w-auto object-contain rounded-lg" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-3">
+          <img src="assets/images/Logo.png" alt="Forascom — فرصكم" class="h-11 w-auto object-contain rounded-lg" />
+          <p class="leading-relaxed max-w-xs">شركة تقنية عربية ناشئة — نخلق الفرص من خلال التكنولوجيا بجودة هندسية عالمية.</p>
         </div>
-
-        <div class="text-center sm:text-right">
-          <p>© 2026 Forascom. جميع الحقوق محفوظة — Technology that creates opportunities.</p>
+        <div>
+          <h4 class="text-white font-bold mb-3">روابط سريعة</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-cyan transition-colors">الرئيسية</a></li>
+            <li><a href="about.html" class="hover:text-cyan transition-colors">عن فرصكم</a></li>
+            <li><a href="services.html" class="hover:text-cyan transition-colors">خدماتنا</a></li>
+          </ul>
         </div>
-
+        <div>
+          <h4 class="text-white font-bold mb-3">أعمالنا</h4>
+          <ul class="space-y-2">
+            <li><a href="portfolio.html" class="hover:text-cyan transition-colors">معرض الأعمال</a></li>
+            <li><a href="contact.html" class="hover:text-cyan transition-colors">تواصل معنا</a></li>
+            <li><a href="contact.html" class="hover:text-cyan transition-colors">استشارة مجانية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3">تواصل</h4>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2"><span class="text-cyan">▸</span> WhatsApp مباشر</li>
+            <li class="flex items-center gap-2"><span class="text-cyan">▸</span> hello@forascom.com</li>
+            <li class="flex items-center gap-2"><span class="text-cyan">▸</span> LinkedIn</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>© 2026 Forascom. جميع الحقوق محفوظة — Technology that creates opportunities.</p>
         <div class="flex items-center gap-4 font-bold text-slate-300">
           <a href="#" class="hover:text-cyan">LinkedIn</a>
           <a href="#" class="hover:text-cyan">Facebook</a>
           <a href="#" class="hover:text-cyan">GitHub</a>
         </div>
-
       </div>
     </div>
+  </footer>
+
   <!-- Floating Sticky WhatsApp Action Button (Expand on Hover) -->
   <div class="fixed bottom-6 left-6 z-50">
     <a href="https://wa.me/201090000000?text=%D8%A3%D9%87%D9%84%D8%A3%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Forascom%20%F0%9F%90%8B%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A..." target="_blank" class="group flex items-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs p-3.5 rounded-full shadow-2xl transition-all duration-500 ease-in-out hover:px-5">
@@ -754,6 +821,11 @@
       </span>
     </a>
   </div>
+
+  <!-- Back To Top Button -->
+  <button id="back-to-top" aria-label="العودة إلى الأعلى" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white text-navy border border-slate-200 shadow-xl flex items-center justify-center hover:bg-navy hover:text-white hover:-translate-y-1 transition-all">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7"/></svg>
+  </button>
 
   <!-- App JavaScript Modules -->
   <script src="assets/js/orbit.js"></script>

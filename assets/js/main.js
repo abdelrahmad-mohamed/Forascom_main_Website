@@ -36,16 +36,14 @@ function initSolutionEstimator() {
 
   if (step1Btn) {
     step1Btn.addEventListener("click", () => {
-      document.getElementById("estimator-step-1").classList.add("hidden");
-      document.getElementById("estimator-step-2").classList.remove("hidden");
+      transitionEstimatorStep("estimator-step-2", "estimator-step-1");
     });
   }
 
   if (step2Btn) {
     step2Btn.addEventListener("click", () => {
       calculateAndShowEstimate();
-      document.getElementById("estimator-step-2").classList.add("hidden");
-      document.getElementById("estimator-step-result").classList.remove("hidden");
+      transitionEstimatorStep("estimator-step-result", "estimator-step-2");
     });
   }
 
@@ -53,13 +51,30 @@ function initSolutionEstimator() {
     resetBtn.addEventListener("click", () => {
       estimatorStepsData.serviceType = null;
       estimatorStepsData.projectScale = null;
-      document.getElementById("estimator-step-result").classList.add("hidden");
-      document.getElementById("estimator-step-1").classList.remove("hidden");
+      transitionEstimatorStep("estimator-step-1", "estimator-step-result");
       serviceOptions.forEach(o => o.classList.remove("border-cyan-500", "bg-cyan-50/50", "ring-2", "ring-cyan-400"));
       scaleOptions.forEach(o => o.classList.remove("border-cyan-500", "bg-cyan-50/50", "ring-2", "ring-cyan-400"));
       if (step1Btn) step1Btn.disabled = true;
       if (step2Btn) step2Btn.disabled = true;
     });
+  }
+}
+
+/* Smooth slide transition between wizard steps */
+function transitionEstimatorStep(showId, hideId) {
+  const showEl = document.getElementById(showId);
+  const hideEl = document.getElementById(hideId);
+
+  if (hideEl) {
+    hideEl.classList.add("hidden");
+    hideEl.classList.remove("step-enter");
+  }
+
+  if (showEl) {
+    showEl.classList.remove("hidden");
+    showEl.classList.remove("step-enter");
+    void showEl.offsetWidth; // restart animation
+    showEl.classList.add("step-enter");
   }
 }
 
@@ -104,7 +119,16 @@ function initMobileMenu() {
 
   if (toggleBtn && menuContainer) {
     toggleBtn.addEventListener("click", () => {
-      menuContainer.classList.toggle("hidden");
+      const isHidden = menuContainer.classList.contains("hidden");
+      if (isHidden) {
+        menuContainer.classList.remove("hidden");
+        menuContainer.classList.remove("drawer-enter");
+        void menuContainer.offsetWidth; // restart animation
+        menuContainer.classList.add("drawer-enter");
+      } else {
+        menuContainer.classList.add("hidden");
+        menuContainer.classList.remove("drawer-enter");
+      }
     });
   }
 }
@@ -137,22 +161,63 @@ function toggleHeroVideoPlay() {
   }
 }
 
+let revealObserver = null;
+
 function initScrollReveal() {
-  const elements = document.querySelectorAll(".reveal-on-scroll");
-  const observer = new IntersectionObserver((entries) => {
+  revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-  elements.forEach(el => observer.observe(el));
+  // Expose a scanner so dynamically re-rendered elements (e.g. portfolio
+  // grid after filtering) can be observed automatically.
+  window.forascomRevealScan = function scanRevealElements() {
+    if (!revealObserver) return;
+    document.querySelectorAll(".reveal-on-scroll:not(.is-visible)").forEach(el => {
+      revealObserver.observe(el);
+    });
+  };
+
+  window.forascomRevealScan();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/* Scroll chrome: progress bar, scrolled nav state & back-to-top button */
+function initScrollChrome() {
+  const progressBar = document.getElementById("scroll-progress");
+  const header = document.querySelector(".glass-nav");
+  const backToTop = document.getElementById("back-to-top");
+
+  const onScroll = () => {
+    const y = window.scrollY || 0;
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+
+    if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+    if (header) header.classList.toggle("nav-scrolled", y > 30);
+    if (backToTop) backToTop.classList.toggle("visible", y > 640);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+function bootForascom() {
   initSolutionEstimator();
   initMobileMenu();
   initContactForm();
   initScrollReveal();
-});
+  initScrollChrome();
+}
+
+document.addEventListener("DOMContentLoaded", bootForascom);
