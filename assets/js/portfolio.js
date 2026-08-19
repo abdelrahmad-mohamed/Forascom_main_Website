@@ -7,6 +7,21 @@
 
 const projectsData = [
   {
+    id: "ains-group",
+    title: "AINS GROUP",
+    category: "webdev",
+    categoryName: "Web Development",
+    summary: "موقع الشركة الرقمية يبرز حلول التكنولوجيا والبنية التحتية، مراكز البيانات، الأمن المادي، وبرامج إدارة الشبكات في تجربة شركة مؤسسية احترافية.",
+    problem: "كانت الشركة بحاجة إلى موقع يعكس قدراتها التقنية المتعددة ويوضح خدماتها بوضوح في مجالات البنية التحتية، الشبكات، الأمن، والدعم الفني.",
+    solution: "تم تصميم وبناء موقع احترافي يركز على عرض خدمات الشركة في هيكل واضح، مع تجربة متجاوبة ومحتوى مؤسسي عالي الوضوح لعملاء المشاريع التقنية.",
+    role: "Corporate Website Design, Information Architecture, Frontend Development, Conversion UX",
+    metrics: "عرض احترافي جاهز لعرض الخدمات التقنية والأنظمة المؤسسية عبر موقع مصمم خصيصاً",
+    techStack: ["Web Development", "UI/UX", "Corporate Website", "Responsive Design"],
+    location: "Digital Technology & Infrastructure",
+    url: "https://ains-group.com/",
+    accentBg: "from-cyan-600 to-blue-600"
+  },
+  {
     id: "ai-document-rag-chatbot",
     title: "شات بوت RAG ذكي لاستخراج واستعلام العقود والمستندات",
     category: "ai",
@@ -21,48 +36,6 @@ const projectsData = [
     accentBg: "from-teal-600 to-emerald-500"
   },
   {
-    id: "b2b-saas-platform",
-    title: "منصة إدارية متكاملة لإدارة التوريد والمخازن",
-    category: "webdev",
-    categoryName: "Web Development",
-    summary: "لوحة تحكم وتطبيق سحابي موسع بـ Custom Code مخصص لإدارة المبيعات والتوريد ومتابعة مخزون الشركات.",
-    problem: "تشتت بيانات المخازن والمبيعات بين ملفات اكسل متباينة مما تسبب في أخطاء المحاسبة وتأخر توريد الطلبيات.",
-    solution: "بناء نظام سحابي مخصص ذو سرعة فائقة مع لوحة تحليلات تفاعلية مباشرة لإدارة المخزون والمبيعات لحظياً.",
-    role: "Full-Stack System Architecture, Database Design, REST APIs, Frontend Dashboard",
-    metrics: "معالجة أكثر من 50,000 عملية شهرياً وزيادة دقة المخزون إلى 99.8%",
-    techStack: ["React.js", "Node.js", "PostgreSQL", "Tailwind CSS", "Docker"],
-    location: "القاهرة، مصر",
-    accentBg: "from-navy to-blue-600"
-  },
-  {
-    id: "luxury-ecommerce-cms",
-    title: "موقع متجر ومجلة تجارية رفيعة المستوى",
-    category: "webdev",
-    categoryName: "Web Development (WordPress)",
-    summary: "متجر إلكتروني وموقع تعريفي مبني على WordPress مخصص بالكامل ومُحسّن لمحركات البحث لسرعة تصفح استثنائية.",
-    problem: "بطء الموقع القديم وتراجع نسبة المبيعات بسبب تعقيد تجربة الشراء وكثرة الإضافات البرمجية الثقيلة.",
-    solution: "إعادة بناء الموقع بتصاميم ثيم خفيف ومخصص خالي من الإضافات الثقيلة، مع ربط WooCommerce وبوابة دفع مباشرة.",
-    role: "Custom WordPress Theme, WooCommerce Optimization, Payment Integration",
-    metrics: "وصول السرعة إلى 98/100 على Google PageSpeed وزيادة المبيعات بنسبة 38%",
-    techStack: ["WordPress Custom Code", "WooCommerce", "PHP", "Elementor Pro"],
-    location: "دبي، الإمارات العربية المتحدة",
-    accentBg: "from-cyan-600 to-blue-600"
-  },
-  {
-    id: "n8n-workflow-integration",
-    title: "أتمتة وتكامل المبيعات وإشعارات العملاء بـ n8n",
-    category: "automation",
-    categoryName: "Process Automation (n8n)",
-    summary: "سير عمل أتمتة كامل يربط طلبات الموقع بنظام إدارة علاقات العملاء (CRM) والواتساب تلقائياً عبر n8n.",
-    problem: "تأخر فريق المبيعات في التواصل مع العملاء المحتملين بسبب النقل اليدوي لبيانات الطلبات من الموقع للـ CRM.",
-    solution: "تصميم سيناريو أتمتة على n8n يستقبل Webhooks الموقع فوراً، يحدث بيانات الـ CRM، ويرسل إشعاراً لفريق المبيعات على الواتساب و Slack.",
-    role: "n8n Workflow Setup, Webhook Integration, CRM & WhatsApp API Integration",
-    metrics: "تخفيض زمن الاستجابة للعملاء من 4 ساعات إلى أقل من 30 ثانية",
-    techStack: ["n8n Workflows", "Webhooks", "REST APIs", "WhatsApp Business API", "Slack"],
-    location: "جدة، المملكة العربية السعودية",
-    accentBg: "from-pink-600 to-purple-700"
-  },
-  {
     id: "power-automate-workflow",
     title: "أتمتة الموافقات والدورة المستندية بـ Power Automate",
     category: "automation",
@@ -75,20 +48,6 @@ const projectsData = [
     techStack: ["Power Automate", "Power Apps", "Microsoft Teams API", "SharePoint"],
     location: "الكويت",
     accentBg: "from-amber-500 to-orange-600"
-  },
-  {
-    id: "power-apps-dashboard",
-    title: "بوابة الموظفين والتقارير التفاعلية بـ Power Apps",
-    category: "automation",
-    categoryName: "Process Automation (Power Platform)",
-    summary: "بوابة موحدة لإدارة طلبات الموظفين والتقارير التفاعلية باستخدام Power Apps و Dataverse.",
-    problem: "تكرار إدخال البيانات يدوياً في أنظمة متعددة مما كان يتسبب في تأخر التقارير الأسبوعية للإدارة.",
-    solution: "تجميع كافة النماذج في تطبيق Power Apps موحد وتصدير التقارير التفاعلية تلقائياً بدقة 100%.",
-    role: "Power Platform Architecture, Dataverse Model, Automated Dashboards",
-    metrics: "توفير 20 ساعة عمل أسبوعياً لكل قسم وزيادة دقة البيانات إلى 100%",
-    techStack: ["Power Apps", "Power Automate", "Dataverse", "Power BI"],
-    location: "الرياض، المملكة العربية السعودية",
-    accentBg: "from-blue-700 to-indigo-800"
   }
 ];
 
@@ -96,62 +55,183 @@ function renderPortfolioGrid(filter = "all") {
   const container = document.getElementById("projects-grid");
   if (!container) return;
 
-  const filteredProjects = filter === "all" 
-    ? projectsData 
-    : projectsData.filter(p => p.category === filter);
+  const filteredProjects = filter === "all"
+    ? projectsData
+    : projectsData.filter(p => (filter === "powerplatform" ? p.category === "automation" : p.category === filter));
 
   const isFirstRender = !container.dataset.rendered;
 
   container.innerHTML = filteredProjects.map((project, idx) => {
-    const animClass = isFirstRender ? "reveal-on-scroll" : "card-enter";
-    const animAttr = isFirstRender ? "" : ` style="animation-delay:${idx * 90}ms;"`;
+    const normalizedCategory = project.category === "automation" ? "powerplatform" : project.category;
+    const tagLabel = normalizedCategory === "ai"
+      ? "AI & RAG"
+      : normalizedCategory === "webdev"
+        ? "WEB"
+        : "POWER";
+
+    const previewMarkup = project.url
+      ? `
+        <div class="project-browser" aria-label="${project.title} preview">
+          <div class="project-browser-header">
+            <div class="project-browser-dots">
+              <span class="project-browser-dot red"></span>
+              <span class="project-browser-dot yellow"></span>
+              <span class="project-browser-dot green"></span>
+            </div>
+            <span class="project-browser-url">${new URL(project.url).hostname.replace('www.', '')}</span>
+          </div>
+          <div class="project-browser-viewport">
+            <iframe src="${project.url}" title="${project.title}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+          </div>
+        </div>
+      `
+      : `
+        <div class="portfolio-media-visual">
+          <div class="visual-ai-panel">
+            <span class="visual-bubble bubble-a">التوثيق</span>
+            <span class="visual-bubble bubble-b">Vector Search</span>
+            <span class="visual-bubble bubble-c">RAG</span>
+            <span class="visual-core">AI</span>
+          </div>
+        </div>
+      `;
 
     return `
-    <div class="project-card ${animClass} bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between" data-category="${project.category}"${animAttr}>
-      <div>
-        <div class="h-48 bg-gradient-to-r ${project.accentBg} p-6 flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute -left-10 -bottom-10 w-36 h-36 bg-white/10 rounded-full blur-2xl"></div>
-          <span class="inline-block bg-white/90 backdrop-blur text-navy font-bold text-xs px-3 py-1 rounded-full self-start shadow-sm">
-            ${project.categoryName}
-          </span>
-          <div class="text-white text-xs flex items-center gap-1 font-medium">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            ${project.location}
+      <article class="portfolio-card ${isFirstRender ? "reveal-on-scroll" : "portfolio-card-enter"}" data-category="${normalizedCategory}" data-index="${idx}" aria-label="${project.title}">
+        <div class="portfolio-card-shell">
+          <div class="portfolio-card-media">
+            <span class="portfolio-card-badge">${project.categoryName}</span>
+            ${previewMarkup}
           </div>
-          <div class="project-overlay">
-            <span class="bg-white text-navy text-sm font-black px-5 py-2.5 rounded-full shadow-xl">عرض دراسة الحالة ←</span>
-          </div>
-        </div>
-        
-        <div class="p-6">
-          <h3 class="font-black text-navy text-xl mb-2 leading-snug">${project.title}</h3>
-          <p class="text-muted text-sm leading-relaxed mb-4">${project.summary}</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            ${project.techStack.map(t => `<span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-md">${t}</span>`).join('')}
+          <div class="portfolio-card-body">
+            <div class="portfolio-card-meta">
+              <span>${String(idx + 1).padStart(2, "0")}</span>
+              <span>${tagLabel}</span>
+            </div>
+            <h3>${project.title}</h3>
+            <p>${project.summary}</p>
+            <div class="portfolio-tag-list">
+              ${project.techStack.map(t => `<span>${t}</span>`).join('')}
+            </div>
+            <div class="portfolio-card-footer">
+              <span class="portfolio-metric-pill">${project.metrics}</span>
+              <a class="portfolio-live-link" href="${project.url}" target="_blank" rel="noreferrer noopener">VIEW LIVE PROJECT ↗</a>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="px-6 pb-6 pt-0 border-t border-slate-100 mt-2">
-        <div class="pt-4 flex items-center justify-between">
-          <span class="text-xs font-bold text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded-md">
-            ${project.metrics.split(' ')[0]} ${project.metrics.split(' ')[1] || ''}
-          </span>
-          <button onclick="openProjectModal('${project.id}')" class="text-navy font-bold text-sm hover:text-cyan-600 transition-colors flex items-center gap-1">
-            التفاصيل
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
+      </article>
+    `;
   }).join('');
 
   container.dataset.rendered = "1";
+  attachPortfolioTilt();
+  initPortfolioRevealMotion();
+  initPortfolioCounters();
 
-  // Observe any freshly injected reveal elements (initial render).
   if (window.forascomRevealScan) window.forascomRevealScan();
+}
+
+function attachPortfolioTilt() {
+  const cards = document.querySelectorAll("#portfolio .portfolio-card");
+  cards.forEach(card => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const rotateY = ((x / rect.width) - 0.5) * 6;
+      const rotateX = (0.5 - (y / rect.height)) * 6;
+
+      card.style.setProperty("--rotate-x", `${rotateX}deg`);
+      card.style.setProperty("--rotate-y", `${rotateY}deg`);
+      card.style.setProperty("--pointer-x", `${(x / rect.width) * 100}%`);
+      card.style.setProperty("--pointer-y", `${(y / rect.height) * 100}%`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rotate-x", "0deg");
+      card.style.setProperty("--rotate-y", "0deg");
+    });
+  });
+}
+
+let portfolioRevealTweens = [];
+
+function initPortfolioRevealMotion() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  portfolioRevealTweens.forEach(tween => {
+    if (tween && tween.kill) tween.kill();
+  });
+  portfolioRevealTweens = [];
+
+  const cards = document.querySelectorAll("#portfolio .portfolio-card");
+  cards.forEach((card, index) => {
+    const tween = gsap.fromTo(card,
+      {
+        opacity: 0,
+        y: 52,
+        scale: 0.97,
+        filter: "blur(10px)"
+      },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: "blur(0px)",
+        duration: 0.9,
+        ease: "power2.out",
+        delay: index * 0.12,
+        scrollTrigger: {
+          trigger: card,
+          start: "top 84%",
+          end: "top 34%",
+          scrub: 1.1,
+          invalidateOnRefresh: true
+        }
+      }
+    );
+
+    portfolioRevealTweens.push(tween);
+  });
+}
+
+function initPortfolioCounters() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  const counters = document.querySelectorAll("#portfolio .portfolio-stat-value");
+  counters.forEach(counter => {
+    const raw = Number(counter.dataset.value || 0);
+    const suffix = counter.dataset.suffix || "";
+    const isDecimal = raw % 1 !== 0;
+
+    const tween = gsap.fromTo(
+      { value: 0 },
+      {
+        value: raw,
+        duration: 1.6,
+        ease: "power2.out",
+        onUpdate: function () {
+          const current = this.targets()[0].value;
+          const display = suffix.includes("%")
+            ? `${isDecimal ? current.toFixed(1) : current.toFixed(0)}%`
+            : suffix.includes("دقيقة")
+              ? `${current.toFixed(0)} دقيقة`
+              : `${current.toFixed(0)}%`;
+          counter.textContent = display;
+        }
+      }
+    );
+
+    ScrollTrigger.create({
+      trigger: counter,
+      start: "top 90%",
+      end: "top 50%",
+      scrub: 0.5,
+      animation: tween,
+      invalidateOnRefresh: true
+    });
+  });
 }
 
 function initPortfolioTabs() {
@@ -159,11 +239,9 @@ function initPortfolioTabs() {
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
       tabs.forEach(t => {
-        t.classList.remove("bg-navy", "text-white", "shadow-md");
-        t.classList.add("bg-white", "text-slate-600", "border-slate-200");
+        t.classList.remove("is-active");
       });
-      tab.classList.remove("bg-white", "text-slate-600", "border-slate-200");
-      tab.classList.add("bg-navy", "text-white", "shadow-md");
+      tab.classList.add("is-active");
 
       const filter = tab.getAttribute("data-filter");
       renderPortfolioGrid(filter);
