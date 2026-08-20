@@ -255,6 +255,41 @@
   }
 
   /* Main GSAP ScrollTrigger Sequence */
+  function initMetricCounters() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+    const metricsBar = document.querySelector('.forascom-about-metrics');
+    if (!metricsBar) return;
+
+    const metrics = metricsBar.querySelectorAll('.forascom-about-metric-value');
+    if (!metrics.length) return;
+
+    metrics.forEach((metric) => {
+      const target = Number(metric.dataset.target || 0);
+      const prefix = metric.dataset.prefix || '';
+      const suffix = metric.dataset.suffix || '';
+      const counter = { value: 0 };
+
+      metric.textContent = `${prefix}0${suffix}`;
+
+      gsap.to(counter, {
+        value: target,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: metricsBar,
+          start: 'top 85%',
+          end: 'bottom 25%',
+          scrub: true,
+          invalidateOnRefresh: true
+        },
+        onUpdate: function () {
+          const current = Math.round(counter.value);
+          metric.textContent = `${prefix}${current}${suffix}`;
+        }
+      });
+    });
+  }
+
   function buildEcosystemAnimation() {
     if (typeof gsap === 'undefined') {
       console.warn('GSAP is not loaded yet. Falling back to default visibility.');
@@ -486,6 +521,7 @@
 
     initCardHoverSheen();
     buildEcosystemAnimation();
+    initMetricCounters();
 
     window.addEventListener('resize', handleResize, { passive: true });
   }

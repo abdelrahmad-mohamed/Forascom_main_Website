@@ -15,13 +15,16 @@
       theme: {
         extend: {
           colors: {
-            navy: '#011F47',
-            blue: '#1368B9',
-            cyan: '#19A9E5',
-            dark: '#001C41',
-            surface: '#F5F8FC',
-            muted: '#64748B',
-            bordercolor: '#E2E8F0'
+            navy: '#001D33',
+            'navy-secondary': '#00152A',
+            'dark-blue': '#002442',
+            'blue-depth': '#00345A',
+            cyan: '#06B6D4',
+            'cyan-bright': '#22D3EE',
+            'blue-soft': '#38BDF8',
+            'text-primary': '#F8FAFC',
+            'text-secondary': '#CBD5E1',
+            'text-muted': '#94A3B8'
           },
           fontFamily: {
             arabic: ['Cairo', 'sans-serif'],
@@ -41,7 +44,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
-<body class="bg-surface text-slate-900 font-arabic antialiased selection:bg-cyan selection:text-white">
+<body class="bg-navy text-text-primary font-arabic antialiased selection:bg-cyan selection:text-white">
 
   <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -49,19 +52,19 @@
   <!-- ==========================================================================
        HEADER & NAVIGATION BAR (MULTI-PAGE NAVIGATION)
        ========================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 transition-all duration-300">
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b" style="border-color:rgba(56,189,248,0.12);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 
       <a href="index.html" class="flex items-center gap-3 group">
         <img src="assets/images/Logo.png" alt="Forascom — فرصكم" class="h-12 w-auto object-contain hover:scale-105 transition-transform" />
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 font-semibold text-sm text-slate-700">
-        <a href="index.html" class="nav-link hover:text-cyan transition-colors">الرئيسية</a>
-        <a href="about.html" aria-current="page" class="nav-link nav-active hover:text-cyan transition-colors">عن فرصكم</a>
-        <a href="services.html" class="nav-link hover:text-cyan transition-colors">خدماتنا</a>
-        <a href="portfolio.html" class="nav-link hover:text-cyan transition-colors">معرض الأعمال</a>
-        <a href="contact.html" class="nav-link hover:text-cyan transition-colors">تواصل معنا</a>
+      <nav class="hidden md:flex items-center gap-7 font-semibold text-sm">
+        <a href="index.html" class="nav-link hover:text-cyan-bright transition-colors">الرئيسية</a>
+        <a href="about.html" aria-current="page" class="nav-link nav-active hover:text-cyan-bright transition-colors">عن فرصكم</a>
+        <a href="services.html" class="nav-link hover:text-cyan-bright transition-colors">خدماتنا</a>
+        <a href="portfolio.html" class="nav-link hover:text-cyan-bright transition-colors">معرض الأعمال</a>
+        <a href="contact.html" class="nav-link hover:text-cyan-bright transition-colors">تواصل معنا</a>
       </nav>
 
       <div class="hidden sm:flex items-center gap-4">
@@ -71,18 +74,18 @@
         </a>
       </div>
 
-      <button id="mobile-menu-btn" class="md:hidden text-navy p-2 rounded-lg hover:bg-slate-100" aria-label="القائمة">
+      <button id="mobile-menu-btn" class="md:hidden text-text-primary p-2 rounded-lg" style="background:rgba(56,189,248,0.1);" aria-label="القائمة">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
 
     </div>
 
-    <div id="mobile-menu-container" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 font-semibold text-slate-700">
-      <a href="index.html" class="block py-2 border-b border-slate-100 hover:text-cyan">الرئيسية</a>
-      <a href="about.html" aria-current="page" class="block py-2 border-b border-slate-100 text-cyan font-bold">عن فرصكم</a>
-      <a href="services.html" class="block py-2 border-b border-slate-100 hover:text-cyan">خدماتنا</a>
-      <a href="portfolio.html" class="block py-2 border-b border-slate-100 hover:text-cyan">معرض الأعمال</a>
-      <a href="contact.html" class="block py-2 hover:text-cyan">تواصل معنا</a>
+    <div id="mobile-menu-container" class="hidden md:hidden bg-navy-secondary border-b px-4 pt-2 pb-6 space-y-3 font-semibold text-text-secondary" style="border-color:rgba(56,189,248,0.12);">
+      <a href="index.html" class="block py-2 border-b hover:text-text-primary" style="border-color:rgba(56,189,248,0.12);">الرئيسية</a>
+      <a href="about.html" aria-current="page" class="block py-2 border-b text-cyan font-bold" style="border-color:rgba(56,189,248,0.12);">عن فرصكم</a>
+      <a href="services.html" class="block py-2 border-b hover:text-text-primary" style="border-color:rgba(56,189,248,0.12);">خدماتنا</a>
+      <a href="portfolio.html" class="block py-2 border-b hover:text-text-primary" style="border-color:rgba(56,189,248,0.12);">معرض الأعمال</a>
+      <a href="contact.html" class="block py-2 hover:text-text-primary" style="border-color:rgba(56,189,248,0.12);">تواصل معنا</a>
       <a href="contact.html" class="btn-cyan w-full text-center block py-3 rounded-xl font-bold mt-2">ابدأ مشروعك الآن</a>
     </div>
   </header>
